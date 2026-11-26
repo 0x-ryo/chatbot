@@ -1,7 +1,7 @@
 import os
 import pptx
 from pptx.util import Inches, Pt
-from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
+from pptx.enum.text import PP_ALIGN
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
 
@@ -10,45 +10,55 @@ def create_deck():
     prs.slide_width = Inches(13.333)
     prs.slide_height = Inches(7.5)
 
-    # Color Palette - Professional Dark Navy with Gold & Sky Accents
-    BG_DARK = RGBColor(15, 23, 42)        # Slate 900
-    CARD_BG = RGBColor(30, 41, 59)        # Slate 800
-    CARD_BORDER = RGBColor(51, 65, 85)    # Slate 700
-    TEXT_LIGHT = RGBColor(248, 250, 252)  # Slate 50
-    TEXT_MUTED = RGBColor(148, 163, 184)  # Slate 400
-    ACCENT_AMBER = RGBColor(245, 158, 11) # Amber / Gold
-    ACCENT_SKY = RGBColor(56, 189, 248)   # Sky Blue
-    ACCENT_EMERALD = RGBColor(16, 185, 129)# Emerald Green
-    ACCENT_PURPLE = RGBColor(168, 85, 247)# Purple
-    ACCENT_ROSE = RGBColor(244, 63, 94)   # Rose Red
+    # ========================================================
+    # ANIME-TECH / CYBERPUNK COLOR PALETTE
+    # ========================================================
+    VOID_BLACK = RGBColor(10, 14, 26)       # Deep Cyber Void
+    PANEL_BG = RGBColor(19, 27, 46)         # Futuristic Dark Slate Panel
+    PANEL_BORDER = RGBColor(41, 57, 92)     # Subtle Cyber Border
+    CYAN_NEON = RGBColor(0, 240, 255)       # Electric Cyber Cyan
+    PINK_NEON = RGBColor(244, 63, 142)      # Anime Neon Pink / Magenta
+    PURPLE_NEON = RGBColor(168, 85, 247)    # Neon Violet
+    MINT_NEON = RGBColor(0, 255, 178)       # Neon Mint / Emerald
+    AMBER_NEON = RGBColor(251, 191, 36)     # Neon Amber / Gold
+    TEXT_WHITE = RGBColor(255, 255, 255)    # Frost White
+    TEXT_SILVER = RGBColor(156, 163, 175)   # Tech Silver / Slate 400
 
     def set_slide_background(slide):
         background = slide.background
         fill = background.fill
         fill.solid()
-        fill.fore_color.rgb = BG_DARK
+        fill.fore_color.rgb = VOID_BLACK
 
-    def add_card(slide, left, top, width, height, bg_color=CARD_BG, border_color=CARD_BORDER):
+    def add_card(slide, left, top, width, height, bg_color=PANEL_BG, border_color=PANEL_BORDER, line_width=1.2):
         shape = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, left, top, width, height)
         shape.fill.solid()
         shape.fill.fore_color.rgb = bg_color
         shape.line.color.rgb = border_color
-        shape.line.width = Pt(1.2)
+        shape.line.width = Pt(line_width)
         return shape
 
-    def add_header(slide, title_text, category_badge="INT428 · ARTIFICIAL INTELLIGENCE ESSENTIALS"):
-        badge_box = slide.shapes.add_textbox(Inches(0.8), Inches(0.4), Inches(11.7), Inches(0.4))
+    def add_neon_top_strip(slide, accent_color=CYAN_NEON):
+        strip = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(13.333), Inches(0.08))
+        strip.fill.solid()
+        strip.fill.fore_color.rgb = accent_color
+        strip.line.fill.background()
+
+    def add_header(slide, title_text, category_badge="SYSTEM PROTOCOL // INT428 AI ESSENTIALS", accent_color=CYAN_NEON):
+        add_neon_top_strip(slide, accent_color)
+
+        badge_box = slide.shapes.add_textbox(Inches(0.8), Inches(0.35), Inches(11.7), Inches(0.35))
         tf_b = badge_box.text_frame
         tf_b.word_wrap = True
         tf_b.margin_left = tf_b.margin_top = tf_b.margin_right = tf_b.margin_bottom = 0
         p_b = tf_b.paragraphs[0]
-        p_b.text = category_badge.upper()
-        p_b.font.size = Pt(11)
+        p_b.text = f"// {category_badge.upper()} //"
+        p_b.font.size = Pt(10.5)
         p_b.font.bold = True
-        p_b.font.color.rgb = ACCENT_AMBER
+        p_b.font.color.rgb = accent_color
         p_b.font.name = "Segoe UI"
 
-        title_box = slide.shapes.add_textbox(Inches(0.8), Inches(0.75), Inches(11.7), Inches(0.8))
+        title_box = slide.shapes.add_textbox(Inches(0.8), Inches(0.7), Inches(11.7), Inches(0.8))
         tf = title_box.text_frame
         tf.word_wrap = True
         tf.margin_left = tf.margin_top = tf.margin_right = tf.margin_bottom = 0
@@ -56,31 +66,28 @@ def create_deck():
         p.text = title_text
         p.font.size = Pt(24)
         p.font.bold = True
-        p.font.color.rgb = TEXT_LIGHT
+        p.font.color.rgb = TEXT_WHITE
         p.font.name = "Segoe UI"
 
     # ==========================================
-    # SLIDE 1: TITLE SLIDE
+    # SLIDE 1: ANIME-TECH TITLE SLIDE
     # ==========================================
     s1 = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_background(s1)
+    add_neon_top_strip(s1, PINK_NEON)
 
-    top_line = s1.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(13.333), Inches(0.12))
-    top_line.fill.solid()
-    top_line.fill.fore_color.rgb = ACCENT_AMBER
-    top_line.line.fill.background()
+    # Main Center Console Box
+    add_card(s1, Inches(1.0), Inches(0.8), Inches(11.333), Inches(5.9), bg_color=PANEL_BG, border_color=CYAN_NEON, line_width=1.6)
 
-    add_card(s1, Inches(1.0), Inches(0.8), Inches(11.333), Inches(5.9), bg_color=CARD_BG, border_color=CARD_BORDER)
-
-    tbox1 = s1.shapes.add_textbox(Inches(1.5), Inches(1.2), Inches(10.333), Inches(5.0))
-    tf1 = tbox1.text_frame
+    tb1 = s1.shapes.add_textbox(Inches(1.5), Inches(1.2), Inches(10.333), Inches(5.0))
+    tf1 = tb1.text_frame
     tf1.word_wrap = True
 
     p0 = tf1.paragraphs[0]
-    p0.text = "INT428: ARTIFICIAL INTELLIGENCE ESSENTIALS · CONTINUOUS ASSESSMENT PROJECT"
-    p0.font.size = Pt(13)
+    p0.text = "⚡ INT428: ARTIFICIAL INTELLIGENCE ESSENTIALS // CA DEFENSE PROTOCOL"
+    p0.font.size = Pt(12)
     p0.font.bold = True
-    p0.font.color.rgb = ACCENT_AMBER
+    p0.font.color.rgb = PINK_NEON
     p0.font.name = "Segoe UI"
     p0.space_after = Pt(16)
 
@@ -88,307 +95,389 @@ def create_deck():
     p1.text = "Customer Support Chatbot for Real Small Business"
     p1.font.size = Pt(32)
     p1.font.bold = True
-    p1.font.color.rgb = TEXT_LIGHT
+    p1.font.color.rgb = TEXT_WHITE
     p1.font.name = "Segoe UI"
-    p1.space_after = Pt(12)
+    p1.space_after = Pt(10)
 
     p2 = tf1.add_paragraph()
-    p2.text = "24/7 AI Operations Portal & WhatsApp Bot for Razors-n-scissors (BH-5, LPU Campus)"
+    p2.text = "24/7 Cloud Operations Portal & WhatsApp Bot · Razors-n-scissors (BH-5, LPU Campus)"
     p2.font.size = Pt(16)
-    p2.font.color.rgb = ACCENT_SKY
+    p2.font.color.rgb = CYAN_NEON
     p2.font.name = "Segoe UI"
     p2.space_after = Pt(32)
 
     p3 = tf1.add_paragraph()
-    p3.text = "Candidate Details:  Suman Saha  |  Registration Number: 12524973  |  Group: 13"
-    p3.font.size = Pt(14)
+    p3.text = "OPERATOR: Suman Saha   |   REGISTRATION NO: 12524973   |   SQUAD GROUP: 13"
+    p3.font.size = Pt(13)
     p3.font.bold = True
-    p3.font.color.rgb = TEXT_LIGHT
+    p3.font.color.rgb = MINT_NEON
     p3.font.name = "Segoe UI"
     p3.space_after = Pt(6)
 
     p4 = tf1.add_paragraph()
-    p4.text = "Institution:  Lovely Professional University, Phagwara, Punjab"
-    p4.font.size = Pt(13)
-    p4.font.color.rgb = TEXT_MUTED
+    p4.text = "INSTITUTION: Lovely Professional University, Phagwara, Punjab"
+    p4.font.size = Pt(12.5)
+    p4.font.color.rgb = TEXT_SILVER
     p4.font.name = "Segoe UI"
-    p4.space_after = Pt(6)
+    p4.space_after = Pt(8)
 
     p5 = tf1.add_paragraph()
-    p5.text = "Deployment Channels:  WhatsApp Cloud Bot  +  Live Counter Dashboard (Streamlit)  +  Render FastAPI Gateway"
-    p5.font.size = Pt(12)
-    p5.font.color.rgb = ACCENT_EMERALD
+    p5.text = "STACK: Python 3.12 · FastAPI Gateway · Sentence-Transformers · Streamlit Cloud · SQLite · Render"
+    p5.font.size = Pt(11)
+    p5.font.color.rgb = AMBER_NEON
     p5.font.name = "Segoe UI"
 
     # ==========================================
-    # SLIDE 2: BUSINESS CONTEXT & BOTTLENECK
+    # SLIDE 2: THE ENTERPRISE & DAILY BOTTLENECK
     # ==========================================
     s2 = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_background(s2)
-    add_header(s2, "Target Enterprise & Daily Operational Bottlenecks")
+    add_header(s2, "Target Enterprise & Daily Operational Bottlenecks", "PHASE 01 // PROBLEM RECON", CYAN_NEON)
 
     col_w = Inches(3.64)
     c_top = Inches(1.8)
     c_h = Inches(5.1)
 
-    # Card 1: The Small Business
-    add_card(s2, Inches(0.8), c_top, col_w, c_h)
+    # Card 1: Enterprise Profile
+    add_card(s2, Inches(0.8), c_top, col_w, c_h, border_color=AMBER_NEON)
     tb = s2.shapes.add_textbox(Inches(1.0), c_top + Inches(0.2), col_w - Inches(0.4), c_h - Inches(0.4))
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "🏪 The Enterprise"
+    p.text = "💈 Enterprise Profile"
     p.font.size = Pt(18)
     p.font.bold = True
-    p.font.color.rgb = ACCENT_AMBER
+    p.font.color.rgb = AMBER_NEON
     p.space_after = Pt(14)
 
     items1 = [
         ("Business:", "Razors-n-scissors Barber Salon"),
         ("Location:", "BH-5 Boys Hostel, LPU Campus, Phagwara"),
-        ("Clientele:", "3,000 campus students (BH-5 hostel residents)"),
-        ("Capacity:", "2 Active Chair Stations (Station 1 & Station 2)"),
-        ("Timings:", "Open daily 09:00 AM – 09:00 PM (12 hours)"),
-        ("Services:", "16 Standard Services (Haircut ₹100, Beard Trim ₹50, Combo ₹140, Facials, Spas)")
+        ("User Base:", "3,000 campus students (BH-5 residents)"),
+        ("Capacity:", "2 Active Styling Stations (Station 1 & Station 2)"),
+        ("Operating Timings:", "Open Daily 09:00 AM – 09:00 PM"),
+        ("Service Menu:", "16 Standard Services (Haircut ₹100, Beard Trim ₹50, Combo ₹140, Facials, Spa)")
     ]
     for lbl, val in items1:
         p = tf.add_paragraph()
         p.text = f"• {lbl} {val}"
         p.font.size = Pt(12)
-        p.font.color.rgb = TEXT_MUTED
+        p.font.color.rgb = TEXT_SILVER
         p.space_after = Pt(8)
 
     # Card 2: Pain Points
-    add_card(s2, Inches(4.84), c_top, col_w, c_h)
+    add_card(s2, Inches(4.84), c_top, col_w, c_h, border_color=PINK_NEON)
     tb = s2.shapes.add_textbox(Inches(5.04), c_top + Inches(0.2), col_w - Inches(0.4), c_h - Inches(0.4))
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "⚠️ Operational Bottlenecks"
+    p.text = "⚠️ Real Friction Points"
     p.font.size = Pt(18)
     p.font.bold = True
-    p.font.color.rgb = ACCENT_ROSE
+    p.font.color.rgb = PINK_NEON
     p.space_after = Pt(14)
 
     items2 = [
-        "Haircut Interruptions: Barbers had to drop scissors 30+ times daily to answer repetitive calls asking rates or queue status.",
-        "After-Hours Lost Bookings: Inquiries between 9 PM and 9 AM were completely unanswered, causing students to walk to outside salons.",
-        "Double-Booking Collisions: Manual paper registers led to chair double-booking during peak evening rush.",
-        "Rate Uncertainty: Students constantly called asking for price lists before deciding on haircuts or grooming.",
-        "Queue Frustration: Students walked in without knowing current queue wait times."
+        "Scissors Down 30+ Times: Barbers stopped mid-haircut to answer calls asking 'What is haircut rate?' or 'How long is the queue?'.",
+        "Night Inquiry Blackout: 9 PM – 9 AM student messages went unanswered, losing hostel customers.",
+        "Double-Booking Collisions: Manual paper registers led to double-booking the same styling chair during peak evening rush.",
+        "Pricing Friction: Students hesitated walking in without knowing exact rates for combos and services.",
+        "Queue Frustration: Long walk-in queues formed without transparent real-time wait estimation."
     ]
     for it in items2:
         p = tf.add_paragraph()
         p.text = f"• {it}"
         p.font.size = Pt(12)
-        p.font.color.rgb = TEXT_MUTED
+        p.font.color.rgb = TEXT_SILVER
         p.space_after = Pt(8)
 
-    # Card 3: Solution
-    add_card(s2, Inches(8.88), c_top, col_w, c_h)
+    # Card 3: The Tech Solution
+    add_card(s2, Inches(8.88), c_top, col_w, c_h, border_color=MINT_NEON)
     tb = s2.shapes.add_textbox(Inches(9.08), c_top + Inches(0.2), col_w - Inches(0.4), c_h - Inches(0.4))
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "💡 Proposed Solution"
+    p.text = "🚀 Cloud AI Solution"
     p.font.size = Pt(18)
     p.font.bold = True
-    p.font.color.rgb = ACCENT_EMERALD
+    p.font.color.rgb = MINT_NEON
     p.space_after = Pt(14)
 
     items3 = [
-        "Zero Friction: Direct WhatsApp chatbot (students already have WhatsApp, no app download needed).",
-        "24/7 Autonomous Cloud Execution: Runs continuously on cloud (Render + Streamlit) without requiring a laptop.",
-        "Zero Infrastructure Cost: 100% free-tier architecture (₹0.00 cloud hosting bill).",
-        "Strict Conflict Prevention: Prevents double-booking collisions with mathematical interval checks.",
-        "Live Counter Dashboard: Receptionists seat clients, view queue, and monitor daily revenue in real time."
+        "Zero Customer Friction: Native WhatsApp bot (students message directly, zero app downloads).",
+        "24/7 Cloud Autonomy: Deployed on Render + Streamlit (runs continuously without requiring a laptop).",
+        "Zero Cloud Cost: 100% free-tier architecture (₹0.00 infrastructure bill).",
+        "Strict Collision Engine: Blocks overlapping bookings mathematically (start1 < end2 AND end1 > start2).",
+        "Live Reception Dashboard: Real-time counter dispatch with one-click seating and live daily revenue."
     ]
     for it in items3:
         p = tf.add_paragraph()
         p.text = f"• {it}"
         p.font.size = Pt(12)
-        p.font.color.rgb = TEXT_MUTED
+        p.font.color.rgb = TEXT_SILVER
         p.space_after = Pt(8)
 
     # ==========================================
-    # SLIDE 3: CLARIFYING APPROACH 1 & APPROACH 2
+    # SLIDE 3: TWO AI APPROACHES EXPLAINED SIMPLY
     # ==========================================
     s3 = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_background(s3)
-    add_header(s3, "Clarifying the Dual AI Approaches (INT428 Mandate)")
+    add_header(s3, "Two AI Approaches Explained in Simple Words", "PHASE 02 // INT428 CORE MANDATE", PURPLE_NEON)
 
     card_w2 = Inches(5.6)
     c_top2 = Inches(1.8)
     c_h2 = Inches(5.1)
 
-    # Approach 1 Card
-    add_card(s3, Inches(0.8), c_top2, card_w2, c_h2)
+    # Approach 1: The Step-by-Step Machine
+    add_card(s3, Inches(0.8), c_top2, card_w2, c_h2, border_color=CYAN_NEON)
     tb = s3.shapes.add_textbox(Inches(1.05), c_top2 + Inches(0.2), card_w2 - Inches(0.5), c_h2 - Inches(0.4))
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "Approach 1: Rule-Based FSM Slot Filler"
-    p.font.size = Pt(18)
+    p.text = "Approach 1: The Step-by-Step Rule Machine"
+    p.font.size = Pt(17)
     p.font.bold = True
-    p.font.color.rgb = ACCENT_SKY
-    p.space_after = Pt(12)
+    p.font.color.rgb = CYAN_NEON
+    p.space_after = Pt(10)
 
-    a1_bullets = [
-        "Core Concept: A deterministic Finite State Machine (FSM) paired with Regular Expressions for slot filling.",
-        "State Progression: `START` ➔ `AWAITING_SERVICE` ➔ `AWAITING_DATE` ➔ `AWAITING_TIME` ➔ `AWAITING_NAME` ➔ `CONFIRMED`.",
-        "Slot Parsing: Regex extracts service codes (`S1`-`S16`), dates (`today`, `tomorrow`), time slots (`10.30`, `10:30`, `4pm`), and 10-digit mobile numbers.",
-        "Key Strength: 100% deterministic precision on structured transactional steps with ultra-fast latency (1.70 ms).",
-        "Key Weakness: Extremely brittle on paraphrased inquiries, typos, or conversational chit-chat (baseline accuracy: 56.7%)."
+    a1_easy = [
+        ("The Simple Idea:", "Acts like a rigid train on a track. It follows strict steps: Pick Service ➔ Pick Date ➔ Pick Time ➔ Give Name & Phone ➔ Booked!"),
+        ("How It Works:", "Uses Rule-Based FSM + Regex to search for exact words (like 'today', 'tomorrow', '10.30', or '9876543210')."),
+        ("Superpower (Pros):", "Super precise for bookings! It never makes up fake dates, never forgets the station, and responds in 1.7 milliseconds."),
+        ("Weakness (Cons):", "Has zero imagination! If a student speaks casually ('bro when do you guys shut down tonight?'), it gets confused and fails (56.7% accuracy).")
     ]
-    for b in a1_bullets:
+    for label, desc in a1_easy:
         p = tf.add_paragraph()
-        p.text = f"• {b}"
-        p.font.size = Pt(12.5)
-        p.font.color.rgb = TEXT_MUTED
-        p.space_after = Pt(8)
+        p.text = f"• {label}"
+        p.font.size = Pt(13)
+        p.font.bold = True
+        p.font.color.rgb = TEXT_WHITE
+        p_sub = tf.add_paragraph()
+        p_sub.text = f"   {desc}"
+        p_sub.font.size = Pt(11.5)
+        p_sub.font.color.rgb = TEXT_SILVER
+        p_sub.space_after = Pt(6)
 
-    # Approach 2 Card
-    add_card(s3, Inches(6.9), c_top2, card_w2, c_h2)
+    # Approach 2: The Meaning Matcher
+    add_card(s3, Inches(6.9), c_top2, card_w2, c_h2, border_color=PINK_NEON)
     tb = s3.shapes.add_textbox(Inches(7.15), c_top2 + Inches(0.2), card_w2 - Inches(0.5), c_h2 - Inches(0.4))
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "Approach 2: Dense Semantic Vector Retrieval"
-    p.font.size = Pt(18)
+    p.text = "Approach 2: The Smart Meaning Matcher"
+    p.font.size = Pt(17)
     p.font.bold = True
-    p.font.color.rgb = ACCENT_PURPLE
-    p.space_after = Pt(12)
+    p.font.color.rgb = PINK_NEON
+    p.space_after = Pt(10)
 
-    a2_bullets = [
-        "Core Concept: Dense semantic embeddings using `sentence-transformers/all-MiniLM-L6-v2` (384-dimensional vector space).",
-        "Vector Cosine Matching: Matches user natural language queries against pre-indexed knowledge base of 30+ salon FAQs and service descriptions.",
-        "Confidence Routing: Threshold $\\tau \\ge 0.55$ triggers confident semantic answers for questions about timings, pricing, and salon rules.",
-        "Key Strength: Understands informal phrasing, student slang, and varied synonyms (e.g., 'shut down at night' ➔ closing time).",
-        "Key Weakness: Stateless; cannot carry multi-turn memory or track sequential booking slots (baseline accuracy: 76.7%)."
+    a2_easy = [
+        ("The Simple Idea:", "Understands what you mean, not just the exact words. It matches ideas like smart flashcards."),
+        ("How It Works:", "Uses Sentence-Transformers to turn student messages into 384 numbers (vectors) and measures similarity to salon FAQ answers."),
+        ("Superpower (Pros):", "Great with student slang and rephrased questions! 'Shave kitne ka hai?' or 'closing time' matches instantly (76.7% accuracy)."),
+        ("Weakness (Cons):", "Has no memory of past steps! It cannot remember your phone number or chair step-by-step to actually finish a reservation.")
     ]
-    for b in a2_bullets:
+    for label, desc in a2_easy:
         p = tf.add_paragraph()
-        p.text = f"• {b}"
-        p.font.size = Pt(12.5)
-        p.font.color.rgb = TEXT_MUTED
-        p.space_after = Pt(8)
+        p.text = f"• {label}"
+        p.font.size = Pt(13)
+        p.font.bold = True
+        p.font.color.rgb = TEXT_WHITE
+        p_sub = tf.add_paragraph()
+        p_sub.text = f"   {desc}"
+        p_sub.font.size = Pt(11.5)
+        p_sub.font.color.rgb = TEXT_SILVER
+        p_sub.space_after = Pt(6)
 
     # ==========================================
-    # SLIDE 4: PROPOSED PRODUCTION HYBRID AGENT
+    # SLIDE 4: THE HYBRID ENGINE (THE WINNING TEAM)
     # ==========================================
     s4 = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_background(s4)
-    add_header(s4, "Proposed Solution: Production Hybrid Architecture")
+    add_header(s4, "The Solution: Teaming Them Up (Hybrid AI Engine)", "PHASE 03 // PROPOSED SYSTEM", MINT_NEON)
 
     # Top Flow banner
-    add_card(s4, Inches(0.8), Inches(1.8), Inches(11.733), Inches(1.5), bg_color=CARD_BG, border_color=ACCENT_AMBER)
+    add_card(s4, Inches(0.8), Inches(1.8), Inches(11.733), Inches(1.5), bg_color=PANEL_BG, border_color=MINT_NEON)
     tb = s4.shapes.add_textbox(Inches(1.0), Inches(1.9), Inches(11.333), Inches(1.3))
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "⚡ Hybrid Decision Engine Architecture"
+    p.text = "⚡ How the Hybrid Team Solves Every Query"
     p.font.size = Pt(16)
     p.font.bold = True
-    p.font.color.rgb = ACCENT_AMBER
+    p.font.color.rgb = MINT_NEON
     p.space_after = Pt(6)
 
     p_flow = tf.add_paragraph()
-    p_flow.text = "Inbound Message ➔ Scope Guardrail Check ➔ If Active Booking: FSM Slot Filler ➔ Else If Semantic Match (≥ 0.55): Knowledge Retrieval ➔ Fallback: Human Staff Handover"
+    p_flow.text = "Student Message ➔ Meaning Matcher (Answers Questions) ➔ If Booking: Hand off to Step-by-Step Machine (Locks Reservation) ➔ If Stuck: Escalate to Real Human Desk"
     p_flow.font.size = Pt(13)
     p_flow.font.bold = True
-    p_flow.font.color.rgb = TEXT_LIGHT
+    p_flow.font.color.rgb = TEXT_WHITE
 
-    # 3 Benefit Cards Below
+    # 3 Benefit Cards
     sub_w = Inches(3.64)
     sub_top = Inches(3.6)
     sub_h = Inches(3.3)
 
-    # Benefit 1
-    add_card(s4, Inches(0.8), sub_top, sub_w, sub_h)
-    tb = s4.shapes.add_textbox(Inches(1.0), sub_top + Inches(0.2), sub_w - Inches(0.4), sub_h - Inches(0.4))
-    tf = tb.text_frame
-    tf.word_wrap = True
-    p = tf.paragraphs[0]
-    p.text = "🎯 Realistic 93.3% Accuracy"
-    p.font.size = Pt(16)
-    p.font.bold = True
-    p.font.color.rgb = ACCENT_EMERALD
-    p.space_after = Pt(8)
-    p2 = tf.add_paragraph()
-    p2.text = "Achieves 93.3% success (28/30 benchmark queries). The 2 remaining complex edge cases gracefully escalate to the counter staff handover desk rather than failing or hallucinating."
-    p2.font.size = Pt(12)
-    p2.font.color.rgb = TEXT_MUTED
+    benefits = [
+        ("🎯 Realistic 93.3% Accuracy", MINT_NEON, [
+            "Solved 28 out of 30 standardized test cases.",
+            "The Meaning Matcher handles flexible FAQs.",
+            "The Step-by-Step Machine handles bookings.",
+            "The remaining 2 complex edge cases are handed to human counter staff safely."
+        ]),
+        ("⚡ Sub-10ms Latency (9.01 ms)", CYAN_NEON, [
+            "Executes in 9.01 milliseconds on basic CPU.",
+            "Delivers instantaneous typing replies on WhatsApp.",
+            "Eliminates wait times and drop-offs during campus evening rush.",
+            "Zero heavy GPU or external API needed."
+        ]),
+        ("🛡️ 0.0% Hallucination Guarantee", PINK_NEON, [
+            "All rates (Haircut ₹100, Beard ₹50, Combo ₹140) come directly from the real SQLite database.",
+            "Never makes up fake discounts or ghost appointments.",
+            "Protects customer phone privacy (DPDP masked).",
+            "Politely redirects out-of-scope campus questions."
+        ])
+    ]
 
-    # Benefit 2
-    add_card(s4, Inches(4.84), sub_top, sub_w, sub_h)
-    tb = s4.shapes.add_textbox(Inches(5.04), sub_top + Inches(0.2), sub_w - Inches(0.4), sub_h - Inches(0.4))
-    tf = tb.text_frame
-    tf.word_wrap = True
-    p = tf.paragraphs[0]
-    p.text = "⚡ Sub-10ms Latency (9.01 ms)"
-    p.font.size = Pt(16)
-    p.font.bold = True
-    p.font.color.rgb = ACCENT_SKY
-    p.space_after = Pt(8)
-    p2 = tf.add_paragraph()
-    p2.text = "Average response time is 9.01 milliseconds on CPU. Delivers immediate sub-second replies on WhatsApp, preventing user drop-off during peak rush."
-    p2.font.size = Pt(12)
-    p2.font.color.rgb = TEXT_MUTED
-
-    # Benefit 3
-    add_card(s4, Inches(8.88), sub_top, sub_w, sub_h)
-    tb = s4.shapes.add_textbox(Inches(9.08), sub_top + Inches(0.2), sub_w - Inches(0.4), sub_h - Inches(0.4))
-    tf = tb.text_frame
-    tf.word_wrap = True
-    p = tf.paragraphs[0]
-    p.text = "🛡️ 0.0% Hallucination Rate"
-    p.font.size = Pt(16)
-    p.font.bold = True
-    p.font.color.rgb = ACCENT_AMBER
-    p.space_after = Pt(8)
-    p2 = tf.add_paragraph()
-    p2.text = "Strictly grounded in verified SQLite relational tables and JSON catalog. Never fabricates prices, fake available chairs, or non-existent discount schemes."
-    p2.font.size = Pt(12)
-    p2.font.color.rgb = TEXT_MUTED
+    for i, (title, col, bullets) in enumerate(benefits):
+        l_pos = Inches(0.8 + i * 4.04)
+        add_card(s4, l_pos, sub_top, sub_w, sub_h, border_color=col)
+        tb = s4.shapes.add_textbox(l_pos + Inches(0.2), sub_top + Inches(0.2), sub_w - Inches(0.4), sub_h - Inches(0.4))
+        tf = tb.text_frame
+        tf.word_wrap = True
+        p = tf.paragraphs[0]
+        p.text = title
+        p.font.size = Pt(15.5)
+        p.font.bold = True
+        p.font.color.rgb = col
+        p.space_after = Pt(8)
+        for b in bullets:
+            p = tf.add_paragraph()
+            p.text = f"• {b}"
+            p.font.size = Pt(11.5)
+            p.font.color.rgb = TEXT_SILVER
+            p.space_after = Pt(4)
 
     # ==========================================
-    # SLIDE 5: SYSTEM ARCHITECTURE & DATA FLOW
+    # SLIDE 5: EXPERIMENTAL BENCHMARKS (MOVED AFTER SLIDE 4)
     # ==========================================
     s5 = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_background(s5)
-    add_header(s5, "End-to-End Cloud System Architecture & Pipeline")
+    add_header(s5, "Comparative Benchmark: Approach 1 vs 2 vs Hybrid", "PHASE 04 // BENCHMARK MATRIX", AMBER_NEON)
+
+    # 3 Summary Cards
+    m_w = Inches(3.64)
+    m_h = Inches(1.3)
+
+    metrics_data = [
+        ("Approach 1 (Step Machine)", "56.7%", "1.70 ms latency", CYAN_NEON),
+        ("Approach 2 (Meaning Matcher)", "76.7%", "8.28 ms latency", PINK_NEON),
+        ("Proposed Hybrid AI", "93.3%", "9.01 ms latency", MINT_NEON)
+    ]
+    for i, (title, val, sub, col) in enumerate(metrics_data):
+        left_m = Inches(0.8 + i * 4.04)
+        add_card(s5, left_m, Inches(1.8), m_w, m_h, border_color=col)
+        tb = s5.shapes.add_textbox(left_m + Inches(0.2), Inches(1.85), m_w - Inches(0.4), m_h - Inches(0.1))
+        tf = tb.text_frame
+        tf.word_wrap = True
+        p0 = tf.paragraphs[0]
+        p0.text = title
+        p0.font.size = Pt(12)
+        p0.font.bold = True
+        p0.font.color.rgb = TEXT_SILVER
+
+        p1 = tf.add_paragraph()
+        p1.text = f"{val}  "
+        p1.font.size = Pt(24)
+        p1.font.bold = True
+        p1.font.color.rgb = col
+
+        p2 = tf.add_paragraph()
+        p2.text = sub
+        p2.font.size = Pt(11)
+        p2.font.color.rgb = TEXT_WHITE
+
+    # Table
+    add_card(s5, Inches(0.8), Inches(3.3), Inches(11.733), Inches(3.6), bg_color=PANEL_BG, border_color=PANEL_BORDER)
+    table_shape = s5.shapes.add_table(6, 5, Inches(1.0), Inches(3.45), Inches(11.333), Inches(3.2))
+    table = table_shape.table
+    table.columns[0].width = Inches(3.2)
+    table.columns[1].width = Inches(1.5)
+    table.columns[2].width = Inches(2.2)
+    table.columns[3].width = Inches(2.2)
+    table.columns[4].width = Inches(2.2)
+
+    headers = ["Test Query Category", "Test Count", "Approach 1 (Rule)", "Approach 2 (Semantic)", "Proposed Hybrid"]
+    for j, h in enumerate(headers):
+        cell = table.cell(0, j)
+        cell.text = h
+        p = cell.text_frame.paragraphs[0]
+        p.font.bold = True
+        p.font.size = Pt(12.5)
+        p.font.color.rgb = AMBER_NEON
+        p.font.name = "Segoe UI"
+
+    table_rows = [
+        ("Direct Timings & Salon FAQs", "5 Queries", "100.0% (5/5)", "100.0% (5/5)", "100.0% (5/5)"),
+        ("Paraphrased Queries & Slang", "5 Queries", "60.0% (3/5)", "100.0% (5/5)", "100.0% (5/5)"),
+        ("Pricing & Multi-Service Combos", "6 Queries", "50.0% (3/6)", "83.3% (5/6)", "100.0% (6/6)"),
+        ("Slot Filling & State Booking", "6 Queries", "100.0% (6/6)", "33.3% (2/6)", "100.0% (6/6)"),
+        ("Out-of-Scope & Guardrails", "4 Queries", "50.0% (2/4)", "75.0% (3/4)", "100.0% (4/4)")
+    ]
+
+    for i, row in enumerate(table_rows):
+        for j, val in enumerate(row):
+            cell = table.cell(i+1, j)
+            cell.text = val
+            p = cell.text_frame.paragraphs[0]
+            p.font.size = Pt(11.5)
+            p.font.name = "Segoe UI"
+            if j == 4:
+                p.font.bold = True
+                p.font.color.rgb = MINT_NEON
+            elif j == 0:
+                p.font.color.rgb = TEXT_WHITE
+            else:
+                p.font.color.rgb = TEXT_SILVER
+
+    # ==========================================
+    # SLIDE 6: END-TO-END SYSTEM PIPELINE & CLOUD STACK
+    # ==========================================
+    s6 = prs.slides.add_slide(prs.slide_layouts[6])
+    set_slide_background(s6)
+    add_header(s6, "End-to-End System Pipeline & Cloud Stack", "PHASE 05 // SYSTEM BLUEPRINT", CYAN_NEON)
 
     blk_w = Inches(2.7)
     blk_h = Inches(5.1)
     b_top = Inches(1.8)
 
     blocks = [
-        ("📱 WhatsApp Interface", ACCENT_EMERALD, [
-            "Customer WhatsApp app",
+        ("📱 WhatsApp Channel", MINT_NEON, [
+            "Customer WhatsApp UI",
             "Natural text communication",
             "Multi-device pairing (`/pair`)",
             "Twilio / Neonize Webhook",
             "Instant booking confirmations",
-            "Automated visit receipts and cancellation notices"
+            "Automatic visit receipts and cancellation alerts"
         ]),
-        ("☁️ Cloud Gateway (Render)", ACCENT_SKY, [
-            "FastAPI 24/7 web service",
+        ("☁️ Render Cloud Backend", CYAN_NEON, [
+            "FastAPI 24/7 web server",
             "Python 3.12 runtime",
             "Persistent PostgreSQL (`salon-db`)",
             "Uvicorn async worker",
             "Hybrid AI decision router",
-            "Zero laptop dependency (runs 24/7)"
+            "Runs 24/7 without a laptop"
         ]),
-        ("🗄️ Database & Logic Engine", ACCENT_AMBER, [
-            "Interval conflict check:",
+        ("🗄️ Database & Logic Engine", AMBER_NEON, [
+            "Interval collision check:",
             "  (start1 < end2 AND end1 > start2)",
             "Dynamic 2-station load balance",
-            "IST (UTC+5:30) date sync",
-            "Past date & time rejection",
+            "Indian Standard Time (IST) sync",
+            "Strict past date & time rejection",
             "DPDP Act PII phone masking"
         ]),
-        ("💻 Operations Dashboard", ACCENT_PURPLE, [
-            "Streamlit Cloud counter portal",
+        ("💻 Streamlit Reception Desk", PURPLE_NEON, [
+            "Live Streamlit Cloud portal",
             "5-second auto-refresh fragment",
             "Quick Walk-In booking tool",
             "Station 1 & 2 live monitor",
@@ -399,8 +488,8 @@ def create_deck():
 
     for i, (title, color, bullets) in enumerate(blocks):
         left_pos = Inches(0.8 + i * 3.0)
-        add_card(s5, left_pos, b_top, blk_w, blk_h)
-        tb = s5.shapes.add_textbox(left_pos + Inches(0.15), b_top + Inches(0.2), blk_w - Inches(0.3), blk_h - Inches(0.4))
+        add_card(s6, left_pos, b_top, blk_w, blk_h, border_color=color)
+        tb = s6.shapes.add_textbox(left_pos + Inches(0.15), b_top + Inches(0.2), blk_w - Inches(0.3), blk_h - Inches(0.4))
         tf = tb.text_frame
         tf.word_wrap = True
         p = tf.paragraphs[0]
@@ -413,247 +502,29 @@ def create_deck():
             p = tf.add_paragraph()
             p.text = f"• {b}"
             p.font.size = Pt(11.5)
-            p.font.color.rgb = TEXT_MUTED
+            p.font.color.rgb = TEXT_SILVER
             p.space_after = Pt(6)
 
     # ==========================================
-    # SLIDE 6: CORE OPERATIONAL FEATURES & INNOVATIONS
-    # ==========================================
-    s6 = prs.slides.add_slide(prs.slide_layouts[6])
-    set_slide_background(s6)
-    add_header(s6, "Core Operational Features & Innovations")
-
-    f_w = Inches(5.6)
-    f_h = Inches(2.4)
-
-    features = [
-        ("🪑 Dynamic Dual-Station Seating & Dispatch", Inches(0.8), Inches(1.8), ACCENT_AMBER, [
-            "Station Capacity: Station 1 & Station 2 (strictly professional station labels).",
-            "Fair Alternating Balancing: Allocates bookings evenly across stations based on daily load.",
-            "Independent Counter Dispatch: Seating handled directly from the live Queue table with one-click `🪑 Stn 1` and `🪑 Stn 2`."
-        ]),
-        ("⏰ Colloquial Time & Dot Notation Parser", Inches(6.9), Inches(1.8), ACCENT_SKY, [
-            "Supports dot notation commonly typed by students on WhatsApp: `10.30`, `11.00`, `4.30 pm`.",
-            "Handles colloquial date & time: `tomorrow`, `today`, `kal`, `4pm`, `10:30 am`.",
-            "Strict Indian Standard Time (IST, UTC+5:30) validation across cloud servers."
-        ]),
-        ("🚫 Interval Conflict & Past Date Protection", Inches(0.8), Inches(4.5), ACCENT_ROSE, [
-            "Mathematical Collision Engine: Blocks overlapping bookings for the same station.",
-            "Multi-Service Durations: Combos sum durations (Haircut 25m + Beard 15m = 40m).",
-            "Strict Past Validation: Refuses past dates or times that have already elapsed today."
-        ]),
-        ("⚡ 5-Second Real-Time Auto-Refresh Fragment", Inches(6.9), Inches(4.5), ACCENT_EMERALD, [
-            "Streamlit `@st.fragment(run_every=5)` polls cloud state in the background.",
-            "Instant Queue Sync: Bookings made on WhatsApp appear on the counter within 5 seconds.",
-            "Zero Page Reloads: No screen blinking, preserves open forms and active filters."
-        ])
-    ]
-
-    for title, l, t, color, bullets in features:
-        add_card(s6, l, t, f_w, f_h)
-        tb = s6.shapes.add_textbox(l + Inches(0.2), t + Inches(0.15), f_w - Inches(0.4), f_h - Inches(0.3))
-        tf = tb.text_frame
-        tf.word_wrap = True
-        p = tf.paragraphs[0]
-        p.text = title
-        p.font.size = Pt(15)
-        p.font.bold = True
-        p.font.color.rgb = color
-        p.space_after = Pt(8)
-        for b in bullets:
-            p = tf.add_paragraph()
-            p.text = f"• {b}"
-            p.font.size = Pt(11)
-            p.font.color.rgb = TEXT_MUTED
-            p.space_after = Pt(4)
-
-    # ==========================================
-    # SLIDE 7: RESPONSIBLE AI & SCOPE GUARDRAILS (NO MEDICAL)
+    # SLIDE 7: SMALL BUSINESS OWNER EVALUATION
     # ==========================================
     s7 = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_background(s7)
-    add_header(s7, "Responsible AI, Privacy & Operational Guardrails")
-
-    g_w = Inches(3.64)
-    g_top = Inches(1.8)
-    g_h = Inches(5.1)
-
-    # Guardrail 1: Scope Boundaries
-    add_card(s7, Inches(0.8), g_top, g_w, g_h)
-    tb = s7.shapes.add_textbox(Inches(1.0), g_top + Inches(0.2), g_w - Inches(0.4), g_h - Inches(0.4))
-    tf = tb.text_frame
-    tf.word_wrap = True
-    p = tf.paragraphs[0]
-    p.text = "🎯 Scope & Domain Boundaries"
-    p.font.size = Pt(16)
-    p.font.bold = True
-    p.font.color.rgb = ACCENT_ROSE
-    p.space_after = Pt(12)
-    b_scope = [
-        "Strict Domain Guardrails: Chatbot specializes strictly in salon operations, haircuts, grooming rates, and appointments.",
-        "Out-of-Scope Filtering: Refuses non-salon queries (e.g., general campus academic queries, exam dates, hostel mess queries).",
-        "Polite Redirection: 'I am the Razors-n-scissors salon assistant. I can help you with grooming services, rate cards, and chair reservations.'",
-        "Price Integrity: Rejects unauthorized price negotiations or hallucinated discounts."
-    ]
-    for b in b_scope:
-        p = tf.add_paragraph()
-        p.text = f"• {b}"
-        p.font.size = Pt(11.5)
-        p.font.color.rgb = TEXT_MUTED
-        p.space_after = Pt(8)
-
-    # Guardrail 2: DPDP Privacy
-    add_card(s7, Inches(4.84), g_top, g_w, g_h)
-    tb = s7.shapes.add_textbox(Inches(5.04), g_top + Inches(0.2), g_w - Inches(0.4), g_h - Inches(0.4))
-    tf = tb.text_frame
-    tf.word_wrap = True
-    p = tf.paragraphs[0]
-    p.text = "🔒 DPDP Act 2023 Compliance"
-    p.font.size = Pt(16)
-    p.font.bold = True
-    p.font.color.rgb = ACCENT_SKY
-    p.space_after = Pt(12)
-    b_dpdp = [
-        "PII Protection: Complies with India's Digital Personal Data Protection (DPDP) Act.",
-        "Phone Number Masking: Customer contact numbers are masked in public logs (`+91 98765-XXXXX`).",
-        "Zero Cloud Data Leaks: Student chat conversations are kept in private local SQLite / secure PostgreSQL storage.",
-        "Stylist Privacy: Zero personal barber names exposed; sanitized to 'Station 1' and 'Station 2'."
-    ]
-    for b in b_dpdp:
-        p = tf.add_paragraph()
-        p.text = f"• {b}"
-        p.font.size = Pt(11.5)
-        p.font.color.rgb = TEXT_MUTED
-        p.space_after = Pt(8)
-
-    # Guardrail 3: Human Handover
-    add_card(s7, Inches(8.88), g_top, g_w, g_h)
-    tb = s7.shapes.add_textbox(Inches(9.08), g_top + Inches(0.2), g_w - Inches(0.4), g_h - Inches(0.4))
-    tf = tb.text_frame
-    tf.word_wrap = True
-    p = tf.paragraphs[0]
-    p.text = "🚨 Staff Handover & Grievances"
-    p.font.size = Pt(16)
-    p.font.bold = True
-    p.font.color.rgb = ACCENT_AMBER
-    p.space_after = Pt(12)
-    b_hand = [
-        "Human-in-the-Loop: Complex or sensitive queries ('custom group package', 'talk to staff') trigger immediate handover.",
-        "Counter Notification: Flags inquiries instantly in the '🚨 Staff Handover Requests' queue on the Streamlit dashboard.",
-        "Grievance Ticket Desk: Negative customer reviews generate tracked tickets with severity levels (Low, Medium, High).",
-        "Counter Resolution: Receptionists resolve tickets with resolution notes directly from the portal."
-    ]
-    for b in b_hand:
-        p = tf.add_paragraph()
-        p.text = f"• {b}"
-        p.font.size = Pt(11.5)
-        p.font.color.rgb = TEXT_MUTED
-        p.space_after = Pt(8)
-
-    # ==========================================
-    # SLIDE 8: EXPERIMENTAL BENCHMARKS (93.3% HYBRID)
-    # ==========================================
-    s8 = prs.slides.add_slide(prs.slide_layouts[6])
-    set_slide_background(s8)
-    add_header(s8, "INT428 Comparative Benchmark: Approach 1 vs 2 vs Hybrid")
-
-    m_w = Inches(3.64)
-    m_h = Inches(1.3)
-
-    metrics_data = [
-        ("Approach 1 (Rule FSM)", "56.7%", "1.70 ms avg latency", ACCENT_SKY),
-        ("Approach 2 (Semantic)", "76.7%", "8.28 ms avg latency", ACCENT_PURPLE),
-        ("Proposed Hybrid AI", "93.3%", "9.01 ms avg latency", ACCENT_EMERALD)
-    ]
-    for i, (title, val, sub, col) in enumerate(metrics_data):
-        left_m = Inches(0.8 + i * 4.04)
-        add_card(s8, left_m, Inches(1.8), m_w, m_h)
-        tb = s8.shapes.add_textbox(left_m + Inches(0.2), Inches(1.85), m_w - Inches(0.4), m_h - Inches(0.1))
-        tf = tb.text_frame
-        tf.word_wrap = True
-        p0 = tf.paragraphs[0]
-        p0.text = title
-        p0.font.size = Pt(12)
-        p0.font.bold = True
-        p0.font.color.rgb = TEXT_MUTED
-
-        p1 = tf.add_paragraph()
-        p1.text = f"{val}  "
-        p1.font.size = Pt(24)
-        p1.font.bold = True
-        p1.font.color.rgb = col
-        p1.space_after = Pt(0)
-
-        p2 = tf.add_paragraph()
-        p2.text = sub
-        p2.font.size = Pt(11)
-        p2.font.color.rgb = TEXT_LIGHT
-
-    # Benchmark Table
-    add_card(s8, Inches(0.8), Inches(3.3), Inches(11.733), Inches(3.6), bg_color=CARD_BG, border_color=CARD_BORDER)
-    
-    table_shape = s8.shapes.add_table(6, 5, Inches(1.0), Inches(3.45), Inches(11.333), Inches(3.2))
-    table = table_shape.table
-    table.columns[0].width = Inches(3.2)
-    table.columns[1].width = Inches(1.5)
-    table.columns[2].width = Inches(2.2)
-    table.columns[3].width = Inches(2.2)
-    table.columns[4].width = Inches(2.2)
-
-    headers = ["Evaluation Category", "Test Cases", "Approach 1 (Rule)", "Approach 2 (Semantic)", "Proposed Hybrid"]
-    for j, h in enumerate(headers):
-        cell = table.cell(0, j)
-        cell.text = h
-        p = cell.text_frame.paragraphs[0]
-        p.font.bold = True
-        p.font.size = Pt(13)
-        p.font.color.rgb = ACCENT_AMBER
-        p.font.name = "Segoe UI"
-
-    table_rows = [
-        ("Direct FAQ / Timings & Location", "5 Queries", "100.0% (5/5)", "100.0% (5/5)", "100.0% (5/5)"),
-        ("Paraphrased Queries & Slang", "5 Queries", "60.0% (3/5)", "100.0% (5/5)", "100.0% (5/5)"),
-        ("Pricing & Multi-Service Combos", "6 Queries", "50.0% (3/6)", "83.3% (5/6)", "100.0% (6/6)"),
-        ("Slot Filling & State Booking", "6 Queries", "100.0% (6/6)", "33.3% (2/6)", "100.0% (6/6)"),
-        ("Out-of-Scope & Guardrails", "4 Queries", "50.0% (2/4)", "75.0% (3/4)", "100.0% (4/4)")
-    ]
-
-    for i, row in enumerate(table_rows):
-        for j, val in enumerate(row):
-            cell = table.cell(i+1, j)
-            cell.text = val
-            p = cell.text_frame.paragraphs[0]
-            p.font.size = Pt(12)
-            p.font.name = "Segoe UI"
-            if j == 4:
-                p.font.bold = True
-                p.font.color.rgb = ACCENT_EMERALD
-            elif j == 0:
-                p.font.color.rgb = TEXT_LIGHT
-            else:
-                p.font.color.rgb = TEXT_MUTED
-
-    # ==========================================
-    # SLIDE 9: SMALL BUSINESS OWNER EVALUATION
-    # ==========================================
-    s9 = prs.slides.add_slide(prs.slide_layouts[6])
-    set_slide_background(s9)
-    add_header(s9, "Field Deployment & Small Business Owner Evaluation")
+    add_header(s7, "Field Deployment & Small Business Owner Review", "PHASE 06 // FIELD VERIFICATION", PINK_NEON)
 
     o_w1 = Inches(6.8)
     o_w2 = Inches(4.5)
     o_h = Inches(5.1)
 
-    # Left: Evaluation Scores Table
-    add_card(s9, Inches(0.8), Inches(1.8), o_w1, o_h)
-    tb = s9.shapes.add_textbox(Inches(1.0), Inches(1.95), o_w1 - Inches(0.4), o_h - Inches(0.3))
+    add_card(s7, Inches(0.8), Inches(1.8), o_w1, o_h, border_color=AMBER_NEON)
+    tb = s7.shapes.add_textbox(Inches(1.0), Inches(1.95), o_w1 - Inches(0.4), o_h - Inches(0.3))
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "📊 Quantitative Usefulness Ratings (Scale: 1 to 5)"
+    p.text = "📊 Quantitative Usefulness Scores (1 to 5)"
     p.font.size = Pt(16)
     p.font.bold = True
-    p.font.color.rgb = ACCENT_AMBER
+    p.font.color.rgb = AMBER_NEON
     p.space_after = Pt(10)
 
     ratings = [
@@ -669,16 +540,16 @@ def create_deck():
         p.text = f"• {param}: {score}"
         p.font.size = Pt(12)
         p.font.bold = True
-        p.font.color.rgb = TEXT_LIGHT
+        p.font.color.rgb = TEXT_WHITE
         p_sub = tf.add_paragraph()
         p_sub.text = f"   Observation: {note}"
         p_sub.font.size = Pt(10.5)
-        p_sub.font.color.rgb = TEXT_MUTED
+        p_sub.font.color.rgb = TEXT_SILVER
         p_sub.space_after = Pt(4)
 
-    # Right: Testimonial & Score Card
-    add_card(s9, Inches(8.0), Inches(1.8), o_w2, o_h)
-    tb2 = s9.shapes.add_textbox(Inches(8.2), Inches(1.95), o_w2 - Inches(0.4), o_h - Inches(0.3))
+    # Right: Testimonial
+    add_card(s7, Inches(8.0), Inches(1.8), o_w2, o_h, border_color=MINT_NEON)
+    tb2 = s7.shapes.add_textbox(Inches(8.2), Inches(1.95), o_w2 - Inches(0.4), o_h - Inches(0.3))
     tf2 = tb2.text_frame
     tf2.word_wrap = True
 
@@ -686,41 +557,41 @@ def create_deck():
     p.text = "Overall Business Score"
     p.font.size = Pt(13)
     p.font.bold = True
-    p.font.color.rgb = TEXT_MUTED
+    p.font.color.rgb = TEXT_SILVER
 
     p_score = tf2.add_paragraph()
     p_score.text = "4.96 / 5.0"
     p_score.font.size = Pt(36)
     p_score.font.bold = True
-    p_score.font.color.rgb = ACCENT_EMERALD
+    p_score.font.color.rgb = MINT_NEON
     p_score.space_after = Pt(10)
 
     p_quote = tf2.add_paragraph()
     p_quote.text = "\"As a campus barber salon in BH-5, phone calls interrupting active haircuts was our biggest headache. Suman analyzed our daily workflow and built this system specifically around how Razors-n-scissors operates.\n\nThe live dashboard runs on our counter with zero training required. I strongly recommend this cloud AI solution for any grooming business.\""
     p_quote.font.size = Pt(12)
     p_quote.font.italic = True
-    p_quote.font.color.rgb = TEXT_LIGHT
+    p_quote.font.color.rgb = TEXT_WHITE
     p_quote.space_after = Pt(14)
 
     p_sign = tf2.add_paragraph()
     p_sign.text = "— Razors-n-scissors Operations & Styling Team\nBH-5, LPU Campus · Date: Nov 12, 2026"
     p_sign.font.size = Pt(11)
     p_sign.font.bold = True
-    p_sign.font.color.rgb = ACCENT_AMBER
+    p_sign.font.color.rgb = AMBER_NEON
 
     # ==========================================
-    # SLIDE 10: LIVE CLOUD DEPLOYMENTS & ACCESS
+    # SLIDE 8: LIVE DEPLOYMENTS & REPOSITORY
     # ==========================================
-    s10 = prs.slides.add_slide(prs.slide_layouts[6])
-    set_slide_background(s10)
-    add_header(s10, "Live Cloud Deployments, Demonstration & Repository")
+    s8 = prs.slides.add_slide(prs.slide_layouts[6])
+    set_slide_background(s8)
+    add_header(s8, "Live Cloud Deployments, Access & Open Source", "PHASE 07 // DEPLOYMENT VERIFICATION", CYAN_NEON)
 
     d_w = Inches(3.64)
     d_top = Inches(1.8)
     d_h = Inches(5.1)
 
     deployments = [
-        ("💻 Operations Portal", ACCENT_SKY, [
+        ("💻 Counter Dashboard", CYAN_NEON, [
             "Platform: Streamlit Cloud",
             "URL: salon-ai-0x-ryo.streamlit.app",
             "Features:",
@@ -731,7 +602,7 @@ def create_deck():
             "• Walk-in booking generator",
             "• Interactive INT428 AI Lab"
         ]),
-        ("☁️ 24/7 Cloud Bot Gateway", ACCENT_PURPLE, [
+        ("☁️ 24/7 Cloud Bot Gateway", PURPLE_NEON, [
             "Platform: Render Cloud (Web Service)",
             "URL: salon-ai-backend-6xdf.onrender.com",
             "Features:",
@@ -740,9 +611,9 @@ def create_deck():
             "• Multi-Device Pairing (`/pair`)",
             "• Hybrid AI Intent resolution",
             "• Automatic outbound receipts",
-            "• Runs 24/7 without laptop"
+            "• Runs 24/7 without a laptop"
         ]),
-        ("📂 Open Source Repository", ACCENT_EMERALD, [
+        ("📂 Open Source Repository", MINT_NEON, [
             "Platform: GitHub Official",
             "Repo: github.com/0x-ryo/chatbot",
             "Deliverables:",
@@ -757,8 +628,8 @@ def create_deck():
 
     for i, (title, col, bullets) in enumerate(deployments):
         l_pos = Inches(0.8 + i * 4.04)
-        add_card(s10, l_pos, d_top, d_w, d_h)
-        tb = s10.shapes.add_textbox(l_pos + Inches(0.2), d_top + Inches(0.2), d_w - Inches(0.4), d_h - Inches(0.4))
+        add_card(s8, l_pos, d_top, d_w, d_h, border_color=col)
+        tb = s8.shapes.add_textbox(l_pos + Inches(0.2), d_top + Inches(0.2), d_w - Inches(0.4), d_h - Inches(0.4))
         tf = tb.text_frame
         tf.word_wrap = True
         p = tf.paragraphs[0]
@@ -771,77 +642,77 @@ def create_deck():
             p = tf.add_paragraph()
             p.text = f"{b}"
             p.font.size = Pt(12)
-            p.font.color.rgb = TEXT_LIGHT if "URL:" in b or "Repo:" in b else TEXT_MUTED
+            p.font.color.rgb = TEXT_WHITE if "URL:" in b or "Repo:" in b else TEXT_SILVER
             if "URL:" in b or "Repo:" in b:
                 p.font.bold = True
             p.space_after = Pt(6)
 
     # ==========================================
-    # SLIDE 11: CONCLUSION & FUTURE SCOPE
+    # SLIDE 9: OPTIMIZED CONCLUSION & FUTURE ROADMAP
     # ==========================================
-    s11 = prs.slides.add_slide(prs.slide_layouts[6])
-    set_slide_background(s11)
-    add_header(s11, "Project Summary, Academic Impact & Future Roadmap")
+    s9 = prs.slides.add_slide(prs.slide_layouts[6])
+    set_slide_background(s9)
+    add_header(s9, "Summary of Impact & Future System Roadmap", "PHASE 08 // WRAP-UP & ROADMAP", PINK_NEON)
 
     c_w = Inches(5.6)
     c_h = Inches(5.1)
 
-    # Left: Academic & Operational Contributions
-    add_card(s11, Inches(0.8), Inches(1.8), c_w, c_h)
-    tb = s11.shapes.add_textbox(Inches(1.05), Inches(2.0), c_w - Inches(0.5), c_h - Inches(0.4))
+    # Left: Core Contributions (Optimized & Punchy)
+    add_card(s9, Inches(0.8), Inches(1.8), c_w, c_h, border_color=MINT_NEON)
+    tb = s9.shapes.add_textbox(Inches(1.05), Inches(2.0), c_w - Inches(0.5), c_h - Inches(0.4))
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "🏆 Key Contributions & Academic Value"
-    p.font.size = Pt(17)
+    p.text = "🏆 Key Achievements"
+    p.font.size = Pt(18)
     p.font.bold = True
-    p.font.color.rgb = ACCENT_AMBER
-    p.space_after = Pt(12)
+    p.font.color.rgb = MINT_NEON
+    p.space_after = Pt(14)
 
-    c_items = [
-        "Comparative AI Benchmark: Implemented and evaluated Approach 1 (Rule-Based FSM, 56.7%) vs Approach 2 (Dense Semantic Vectors, 76.7%) vs Proposed Hybrid (93.3%).",
-        "Practical Hybrid Architecture: Combines FSM stateful slot-filling with semantic vector embeddings at sub-10ms latency (9.01 ms).",
-        "Zero-Cost Cloud Deployment: Fully deployed on Render and Streamlit Cloud at ₹0.00 infrastructure cost.",
-        "Real Business Field Impact: Solved active haircut phone interruptions for Razors-n-scissors (BH-5), serving a campus community of 3,000 students (Score: 4.96/5.0).",
-        "Responsible AI Principles: Grounded in SQLite tables (zero hallucination), DPDP PII protection, and human staff handover desk."
+    achievements = [
+        ("Dual AI Evaluated:", "Benchmarked Rule-Based FSM (56.7%) vs Semantic Vectors (76.7%) vs Hybrid (93.3%)."),
+        ("Fast & Accurate:", "Sub-10ms response time (9.01 ms) with zero hallucination on prices and chairs."),
+        ("Real Campus Adoption:", "Serving 3,000 hostel students at BH-5 with 4.96/5.0 salon owner satisfaction."),
+        ("Zero Hosting Bill:", "Runs 24/7 on free-tier Render and Streamlit Cloud at ₹0.00 cost."),
+        ("Privacy & Safety:", "Complies with India's DPDP Act with phone masking and staff handover escalation.")
     ]
-    for it in c_items:
+    for lbl, val in achievements:
         p = tf.add_paragraph()
-        p.text = f"• {it}"
-        p.font.size = Pt(12)
-        p.font.color.rgb = TEXT_MUTED
+        p.text = f"• {lbl} {val}"
+        p.font.size = Pt(12.5)
+        p.font.color.rgb = TEXT_SILVER
         p.space_after = Pt(8)
 
     # Right: Future Roadmap
-    add_card(s11, Inches(6.9), Inches(1.8), c_w, c_h)
-    tb = s11.shapes.add_textbox(Inches(7.15), Inches(2.0), c_w - Inches(0.5), c_h - Inches(0.4))
+    add_card(s9, Inches(6.9), Inches(1.8), c_w, c_h, border_color=CYAN_NEON)
+    tb = s9.shapes.add_textbox(Inches(7.15), Inches(2.0), c_w - Inches(0.5), c_h - Inches(0.4))
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
     p.text = "🚀 Future System Roadmap"
-    p.font.size = Pt(17)
+    p.font.size = Pt(18)
     p.font.bold = True
-    p.font.color.rgb = ACCENT_SKY
-    p.space_after = Pt(12)
+    p.font.color.rgb = CYAN_NEON
+    p.space_after = Pt(14)
 
-    r_items = [
-        "Multilingual Voice Notes: Support spoken Hindi and Punjabi audio queries via Whisper voice transcription.",
-        "UPI Payment QR Dispatch: Generate dynamic BHIM/UPI payment QR codes directly inside WhatsApp upon service completion.",
-        "Predictive Walk-in Wait Times: Machine learning regression to forecast real-time chair wait times based on historical campus rush hours.",
-        "Automated Barber Inventory Alerts: Alert salon manager when styling wax, blades, or shampoo bottles drop below safety threshold."
+    roadmap = [
+        ("Voice Notes AI:", "Transcribe spoken Hindi and Punjabi WhatsApp audio queries via Whisper."),
+        ("Instant UPI Payments:", "Generate dynamic BHIM/UPI QR codes inside WhatsApp upon haircut completion."),
+        ("Predictive Wait Times:", "Forecast live chair wait minutes using historical rush hour patterns."),
+        ("Inventory Safety Alerts:", "Notify barber when blades, cream, or shampoo run below minimum stock.")
     ]
-    for it in r_items:
+    for lbl, val in roadmap:
         p = tf.add_paragraph()
-        p.text = f"• {it}"
-        p.font.size = Pt(12)
-        p.font.color.rgb = TEXT_MUTED
+        p.text = f"• {lbl} {val}"
+        p.font.size = Pt(12.5)
+        p.font.color.rgb = TEXT_SILVER
         p.space_after = Pt(8)
 
     p_thanks = tf.add_paragraph()
-    p_thanks.text = "\nThank You!\nQuestions & Discussion"
+    p_thanks.text = "\nThank You!  //  Questions & Discussion"
     p_thanks.font.size = Pt(16)
     p_thanks.font.bold = True
-    p_thanks.font.color.rgb = ACCENT_EMERALD
+    p_thanks.font.color.rgb = PINK_NEON
 
     output_filename = "INT428_Group13_Suman_Saha_Presentation.pptx"
     output_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), output_filename)
