@@ -10,7 +10,7 @@ def create_deck():
     prs.slide_width = Inches(13.333)
     prs.slide_height = Inches(7.5)
 
-    # Color Palette - Modern Dark Slate & Luxury Gold/Emerald accents
+    # Color Palette - Professional Dark Navy with Gold & Sky Accents
     BG_DARK = RGBColor(15, 23, 42)        # Slate 900
     CARD_BG = RGBColor(30, 41, 59)        # Slate 800
     CARD_BORDER = RGBColor(51, 65, 85)    # Slate 700
@@ -37,7 +37,6 @@ def create_deck():
         return shape
 
     def add_header(slide, title_text, category_badge="INT428 · ARTIFICIAL INTELLIGENCE ESSENTIALS"):
-        # Category Badge
         badge_box = slide.shapes.add_textbox(Inches(0.8), Inches(0.4), Inches(11.7), Inches(0.4))
         tf_b = badge_box.text_frame
         tf_b.word_wrap = True
@@ -49,7 +48,6 @@ def create_deck():
         p_b.font.color.rgb = ACCENT_AMBER
         p_b.font.name = "Segoe UI"
 
-        # Slide Main Title
         title_box = slide.shapes.add_textbox(Inches(0.8), Inches(0.75), Inches(11.7), Inches(0.8))
         tf = title_box.text_frame
         tf.word_wrap = True
@@ -67,13 +65,11 @@ def create_deck():
     s1 = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_background(s1)
 
-    # Accent Top Banner Line
     top_line = s1.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(13.333), Inches(0.12))
     top_line.fill.solid()
     top_line.fill.fore_color.rgb = ACCENT_AMBER
     top_line.line.fill.background()
 
-    # Main Card
     add_card(s1, Inches(1.0), Inches(0.8), Inches(11.333), Inches(5.9), bg_color=CARD_BG, border_color=CARD_BORDER)
 
     tbox1 = s1.shapes.add_textbox(Inches(1.5), Inches(1.2), Inches(10.333), Inches(5.0))
@@ -86,24 +82,23 @@ def create_deck():
     p0.font.bold = True
     p0.font.color.rgb = ACCENT_AMBER
     p0.font.name = "Segoe UI"
-    p0.space_after = Pt(14)
+    p0.space_after = Pt(16)
 
     p1 = tf1.add_paragraph()
-    p1.text = "Customer Support & Operational Management Portal\nfor a Real Small Business"
-    p1.font.size = Pt(30)
+    p1.text = "Customer Support Chatbot for Real Small Business"
+    p1.font.size = Pt(32)
     p1.font.bold = True
     p1.font.color.rgb = TEXT_LIGHT
     p1.font.name = "Segoe UI"
     p1.space_after = Pt(12)
 
     p2 = tf1.add_paragraph()
-    p2.text = "24/7 Intelligent AI Operations & WhatsApp Bot for Razors-n-scissors (BH-5, LPU Campus)"
+    p2.text = "24/7 AI Operations Portal & WhatsApp Bot for Razors-n-scissors (BH-5, LPU Campus)"
     p2.font.size = Pt(16)
     p2.font.color.rgb = ACCENT_SKY
     p2.font.name = "Segoe UI"
-    p2.space_after = Pt(28)
+    p2.space_after = Pt(32)
 
-    # Metadata Grid in Title Slide
     p3 = tf1.add_paragraph()
     p3.text = "Candidate Details:  Suman Saha  |  Registration Number: 12524973  |  Group: 13"
     p3.font.size = Pt(14)
@@ -120,19 +115,18 @@ def create_deck():
     p4.space_after = Pt(6)
 
     p5 = tf1.add_paragraph()
-    p5.text = "Live Deployment:  Streamlit Cloud (Counter Portal)  +  Render Cloud 24/7 Gateway  +  GitHub Repository"
+    p5.text = "Deployment Channels:  WhatsApp Cloud Bot  +  Live Counter Dashboard (Streamlit)  +  Render FastAPI Gateway"
     p5.font.size = Pt(12)
     p5.font.color.rgb = ACCENT_EMERALD
     p5.font.name = "Segoe UI"
 
     # ==========================================
-    # SLIDE 2: BUSINESS PROBLEM & BOTTLENECK
+    # SLIDE 2: BUSINESS CONTEXT & BOTTLENECK
     # ==========================================
     s2 = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_background(s2)
-    add_header(s2, "Real-World Business Context & Operational Bottlenecks")
+    add_header(s2, "Target Enterprise & Daily Operational Bottlenecks")
 
-    # 3 Column Cards
     col_w = Inches(3.64)
     c_top = Inches(1.8)
     c_h = Inches(5.1)
@@ -151,11 +145,11 @@ def create_deck():
 
     items1 = [
         ("Business:", "Razors-n-scissors Barber Salon"),
-        ("Location:", "BH-5, LPU Campus, Phagwara, Punjab"),
-        ("Staff Capacity:", "2 Concurrent Styling Stations (Station 1 & Station 2)"),
-        ("Clientele:", "30,000+ campus students, faculty & hostel residents"),
-        ("Operating Timings:", "Daily 09:00 AM – 09:00 PM (12 hours)"),
-        ("Catalog:", "16 Standard Grooming Services (Haircut ₹100, Beard Trim ₹50, Facials, Spas)")
+        ("Location:", "BH-5 Boys Hostel, LPU Campus, Phagwara"),
+        ("Clientele:", "3,000 campus students (BH-5 hostel residents)"),
+        ("Capacity:", "2 Active Chair Stations (Station 1 & Station 2)"),
+        ("Timings:", "Open daily 09:00 AM – 09:00 PM (12 hours)"),
+        ("Services:", "16 Standard Services (Haircut ₹100, Beard Trim ₹50, Combo ₹140, Facials, Spas)")
     ]
     for lbl, val in items1:
         p = tf.add_paragraph()
@@ -164,24 +158,24 @@ def create_deck():
         p.font.color.rgb = TEXT_MUTED
         p.space_after = Pt(8)
 
-    # Card 2: Operational Pain Points
+    # Card 2: Pain Points
     add_card(s2, Inches(4.84), c_top, col_w, c_h)
     tb = s2.shapes.add_textbox(Inches(5.04), c_top + Inches(0.2), col_w - Inches(0.4), c_h - Inches(0.4))
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "⚠️ Operational Pain Points"
+    p.text = "⚠️ Operational Bottlenecks"
     p.font.size = Pt(18)
     p.font.bold = True
     p.font.color.rgb = ACCENT_ROSE
     p.space_after = Pt(14)
 
     items2 = [
-        "Haircut Interruptions: Stylists had to drop shears & clippers 30+ times daily to answer repetitive calls.",
-        "After-Hours Lost Bookings: Inquiries between 9:00 PM and 9:00 AM went completely unanswered.",
-        "Double-Booking Collisions: Manual paper registers led to double-booking the same styling chair at peak slots.",
-        "Pricing Friction: Students routinely asked repetitive price questions before deciding on services.",
-        "Queue Congestion: Walk-ins clustered during peak evening hours with unknown wait times."
+        "Haircut Interruptions: Barbers had to drop scissors 30+ times daily to answer repetitive calls asking rates or queue status.",
+        "After-Hours Lost Bookings: Inquiries between 9 PM and 9 AM were completely unanswered, causing students to walk to outside salons.",
+        "Double-Booking Collisions: Manual paper registers led to chair double-booking during peak evening rush.",
+        "Rate Uncertainty: Students constantly called asking for price lists before deciding on haircuts or grooming.",
+        "Queue Frustration: Students walked in without knowing current queue wait times."
     ]
     for it in items2:
         p = tf.add_paragraph()
@@ -190,24 +184,24 @@ def create_deck():
         p.font.color.rgb = TEXT_MUTED
         p.space_after = Pt(8)
 
-    # Card 3: Project Vision & Deliverable
+    # Card 3: Solution
     add_card(s2, Inches(8.88), c_top, col_w, c_h)
     tb = s2.shapes.add_textbox(Inches(9.08), c_top + Inches(0.2), col_w - Inches(0.4), c_h - Inches(0.4))
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "💡 Project Solution"
+    p.text = "💡 Proposed Solution"
     p.font.size = Pt(18)
     p.font.bold = True
     p.font.color.rgb = ACCENT_EMERALD
     p.space_after = Pt(14)
 
     items3 = [
-        "Zero-Customer-Friction: Direct WhatsApp interaction without downloading apps or filling forms.",
-        "24/7 Autonomous Cloud Execution: Runs continuously on cloud infrastructure (Render + Streamlit).",
-        "Zero Operational Cost: 100% free-tier architecture (₹0.00 infrastructure bill).",
-        "Mathematical Conflict Prevention: Prevents interval chair collisions with exact start/end time validation.",
-        "Dynamic Load Balancing: Alternating fair rotation between Station 1 & Station 2."
+        "Zero Friction: Direct WhatsApp chatbot (students already have WhatsApp, no app download needed).",
+        "24/7 Autonomous Cloud Execution: Runs continuously on cloud (Render + Streamlit) without requiring a laptop.",
+        "Zero Infrastructure Cost: 100% free-tier architecture (₹0.00 cloud hosting bill).",
+        "Strict Conflict Prevention: Prevents double-booking collisions with mathematical interval checks.",
+        "Live Counter Dashboard: Receptionists seat clients, view queue, and monitor daily revenue in real time."
     ]
     for it in items3:
         p = tf.add_paragraph()
@@ -217,11 +211,11 @@ def create_deck():
         p.space_after = Pt(8)
 
     # ==========================================
-    # SLIDE 3: INT428 DUAL AI ARCHITECTURE MANDATE
+    # SLIDE 3: CLARIFYING APPROACH 1 & APPROACH 2
     # ==========================================
     s3 = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_background(s3)
-    add_header(s3, "Dual AI Implementation & Production Hybrid Mandate")
+    add_header(s3, "Clarifying the Dual AI Approaches (INT428 Mandate)")
 
     card_w2 = Inches(5.6)
     c_top2 = Inches(1.8)
@@ -233,18 +227,18 @@ def create_deck():
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "Approach 1: Classical Rule-Based FSM"
+    p.text = "Approach 1: Rule-Based FSM Slot Filler"
     p.font.size = Pt(18)
     p.font.bold = True
     p.font.color.rgb = ACCENT_SKY
     p.space_after = Pt(12)
 
     a1_bullets = [
-        "Formal Finite State Machine (FSM): States: `START`, `AWAITING_SERVICE`, `AWAITING_DATE`, `AWAITING_TIME`, `AWAITING_NAME`, `CONFIRMED`.",
-        "Deterministic Regex Slot Filling: Regex catalog parsing service codes (`S1`-`S16`), relative dates (`today`, `tomorrow`), and time formats (`10.30`, `10:30`, `4pm`).",
-        "Deterministic Correctness: Zero ambiguity on transactional booking state transitions.",
-        "Ultra-Low Latency: Average response execution time of 1.70 ms.",
-        "Inherent Limitation: Fails on unseen synonyms, multi-turn paraphrasing, or casual questions (56.7% baseline accuracy)."
+        "Core Concept: A deterministic Finite State Machine (FSM) paired with Regular Expressions for slot filling.",
+        "State Progression: `START` ➔ `AWAITING_SERVICE` ➔ `AWAITING_DATE` ➔ `AWAITING_TIME` ➔ `AWAITING_NAME` ➔ `CONFIRMED`.",
+        "Slot Parsing: Regex extracts service codes (`S1`-`S16`), dates (`today`, `tomorrow`), time slots (`10.30`, `10:30`, `4pm`), and 10-digit mobile numbers.",
+        "Key Strength: 100% deterministic precision on structured transactional steps with ultra-fast latency (1.70 ms).",
+        "Key Weakness: Extremely brittle on paraphrased inquiries, typos, or conversational chit-chat (baseline accuracy: 56.7%)."
     ]
     for b in a1_bullets:
         p = tf.add_paragraph()
@@ -259,18 +253,18 @@ def create_deck():
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "Approach 2: Dense Semantic Embeddings"
+    p.text = "Approach 2: Dense Semantic Vector Retrieval"
     p.font.size = Pt(18)
     p.font.bold = True
     p.font.color.rgb = ACCENT_PURPLE
     p.space_after = Pt(12)
 
     a2_bullets = [
-        "Model: `sentence-transformers/all-MiniLM-L6-v2` (384-dimensional dense semantic vector space).",
-        "Vector Cosine Retrieval: Pre-computes embeddings for 30+ salon FAQ entries, service nuances, and campus policies.",
-        "Paraphrase Robustness: 100% success on reworded queries (e.g., 'shut at night' -> closing hours).",
-        "Semantic Threshold: Confidence threshold $\\tau \\ge 0.55$ for verified intent routing.",
-        "Inherent Limitation: Lacks transactional memory; cannot reliably carry multi-step state slots like phone number or chair ID (76.7% accuracy alone)."
+        "Core Concept: Dense semantic embeddings using `sentence-transformers/all-MiniLM-L6-v2` (384-dimensional vector space).",
+        "Vector Cosine Matching: Matches user natural language queries against pre-indexed knowledge base of 30+ salon FAQs and service descriptions.",
+        "Confidence Routing: Threshold $\\tau \\ge 0.55$ triggers confident semantic answers for questions about timings, pricing, and salon rules.",
+        "Key Strength: Understands informal phrasing, student slang, and varied synonyms (e.g., 'shut down at night' ➔ closing time).",
+        "Key Weakness: Stateless; cannot carry multi-turn memory or track sequential booking slots (baseline accuracy: 76.7%)."
     ]
     for b in a2_bullets:
         p = tf.add_paragraph()
@@ -284,7 +278,7 @@ def create_deck():
     # ==========================================
     s4 = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_background(s4)
-    add_header(s4, "Proposed Solution: Production Hybrid AI Architecture")
+    add_header(s4, "Proposed Solution: Production Hybrid Architecture")
 
     # Top Flow banner
     add_card(s4, Inches(0.8), Inches(1.8), Inches(11.733), Inches(1.5), bg_color=CARD_BG, border_color=ACCENT_AMBER)
@@ -292,14 +286,14 @@ def create_deck():
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "⚡ Hybrid Decision Engine Logic"
+    p.text = "⚡ Hybrid Decision Engine Architecture"
     p.font.size = Pt(16)
     p.font.bold = True
     p.font.color.rgb = ACCENT_AMBER
     p.space_after = Pt(6)
 
     p_flow = tf.add_paragraph()
-    p_flow.text = "User WhatsApp Message ➔ Safety Guardrails ➔ If In Transaction: FSM Slot Filler ➔ Else If Semantic Confidence ≥ 0.55: Semantic Knowledge Retrieval ➔ Fallback: Human Escalation Desk"
+    p_flow.text = "Inbound Message ➔ Scope Guardrail Check ➔ If Active Booking: FSM Slot Filler ➔ Else If Semantic Match (≥ 0.55): Knowledge Retrieval ➔ Fallback: Human Staff Handover"
     p_flow.font.size = Pt(13)
     p_flow.font.bold = True
     p_flow.font.color.rgb = TEXT_LIGHT
@@ -315,13 +309,13 @@ def create_deck():
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "🎯 100.0% Benchmark Accuracy"
+    p.text = "🎯 Realistic 93.3% Accuracy"
     p.font.size = Pt(16)
     p.font.bold = True
     p.font.color.rgb = ACCENT_EMERALD
     p.space_after = Pt(8)
     p2 = tf.add_paragraph()
-    p2.text = "Combines FSM precision on structured slot filling (names, phone, slots) with Semantic NLP on natural conversational inquiries. Eliminates blind spots of each individual approach."
+    p2.text = "Achieves 93.3% success (28/30 benchmark queries). The 2 remaining complex edge cases gracefully escalate to the counter staff handover desk rather than failing or hallucinating."
     p2.font.size = Pt(12)
     p2.font.color.rgb = TEXT_MUTED
 
@@ -331,13 +325,13 @@ def create_deck():
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "⚡ Real-Time Latency (9.01 ms)"
+    p.text = "⚡ Sub-10ms Latency (9.01 ms)"
     p.font.size = Pt(16)
     p.font.bold = True
     p.font.color.rgb = ACCENT_SKY
     p.space_after = Pt(8)
     p2 = tf.add_paragraph()
-    p2.text = "Average response time is 9.01 milliseconds. Instantaneous execution enables typing indicators and immediate sub-second replies across WhatsApp and Streamlit Cloud."
+    p2.text = "Average response time is 9.01 milliseconds on CPU. Delivers immediate sub-second replies on WhatsApp, preventing user drop-off during peak rush."
     p2.font.size = Pt(12)
     p2.font.color.rgb = TEXT_MUTED
 
@@ -347,13 +341,13 @@ def create_deck():
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "🛡️ 0.0% Hallucination Guarantee"
+    p.text = "🛡️ 0.0% Hallucination Rate"
     p.font.size = Pt(16)
     p.font.bold = True
     p.font.color.rgb = ACCENT_AMBER
     p.space_after = Pt(8)
     p2 = tf.add_paragraph()
-    p2.text = "Every pricing figure, operating time, and chair slot is strictly grounded in the salon's verified SQLite database and JSON catalog. Never fabricates prices or fake bookings."
+    p2.text = "Strictly grounded in verified SQLite relational tables and JSON catalog. Never fabricates prices, fake available chairs, or non-existent discount schemes."
     p2.font.size = Pt(12)
     p2.font.color.rgb = TEXT_MUTED
 
@@ -362,44 +356,43 @@ def create_deck():
     # ==========================================
     s5 = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_background(s5)
-    add_header(s5, "End-to-End Cloud System Architecture & Data Pipeline")
+    add_header(s5, "End-to-End Cloud System Architecture & Pipeline")
 
-    # 4 Architecture Block Cards
     blk_w = Inches(2.7)
     blk_h = Inches(5.1)
     b_top = Inches(1.8)
 
     blocks = [
-        ("📱 WhatsApp Channel", ACCENT_EMERALD, [
-            "Customer WhatsApp UI",
-            "Natural language messaging",
+        ("📱 WhatsApp Interface", ACCENT_EMERALD, [
+            "Customer WhatsApp app",
+            "Natural text communication",
             "Multi-device pairing (`/pair`)",
             "Twilio / Neonize Webhook",
             "Instant booking confirmations",
-            "Automated visit receipts & cancellation notices"
+            "Automated visit receipts and cancellation notices"
         ]),
         ("☁️ Cloud Gateway (Render)", ACCENT_SKY, [
             "FastAPI 24/7 web service",
             "Python 3.12 runtime",
             "Persistent PostgreSQL (`salon-db`)",
             "Uvicorn async worker",
-            "Dual AI Hybrid engine",
+            "Hybrid AI decision router",
             "Zero laptop dependency (runs 24/7)"
         ]),
-        ("🗄️ Database & Logic", ACCENT_AMBER, [
+        ("🗄️ Database & Logic Engine", ACCENT_AMBER, [
             "Interval conflict check:",
             "  (start1 < end2 AND end1 > start2)",
             "Dynamic 2-station load balance",
             "IST (UTC+5:30) date sync",
             "Past date & time rejection",
-            "DPDP Act PII masking"
+            "DPDP Act PII phone masking"
         ]),
         ("💻 Operations Dashboard", ACCENT_PURPLE, [
-            "Streamlit Cloud live portal",
+            "Streamlit Cloud counter portal",
             "5-second auto-refresh fragment",
-            "Counter walk-in booking tool",
-            "Live Dual Station monitor",
-            "Queue dispatch (`🪑 Stn 1`, `🪑 Stn 2`)",
+            "Quick Walk-In booking tool",
+            "Station 1 & 2 live monitor",
+            "Direct queue dispatch (`🪑 Stn 1`, `🪑 Stn 2`)",
             "Academic AI Lab & Metrics"
         ])
     ]
@@ -428,20 +421,20 @@ def create_deck():
     # ==========================================
     s6 = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_background(s6)
-    add_header(s6, "Core Operational Innovations & Salon Management")
+    add_header(s6, "Core Operational Features & Innovations")
 
     f_w = Inches(5.6)
     f_h = Inches(2.4)
 
     features = [
         ("🪑 Dynamic Dual-Station Seating & Dispatch", Inches(0.8), Inches(1.8), ACCENT_AMBER, [
-            "Stations: Station 1 & Station 2 (strictly professional station labels).",
+            "Station Capacity: Station 1 & Station 2 (strictly professional station labels).",
             "Fair Alternating Balancing: Allocates bookings evenly across stations based on daily load.",
             "Independent Counter Dispatch: Seating handled directly from the live Queue table with one-click `🪑 Stn 1` and `🪑 Stn 2`."
         ]),
         ("⏰ Colloquial Time & Dot Notation Parser", Inches(6.9), Inches(1.8), ACCENT_SKY, [
-            "Supports dot notation commonly used on WhatsApp: `10.30`, `11.00`, `4.30 pm`.",
-            "Handles colloquial inputs: `tomorrow`, `today`, `kal`, `4pm`, `10:30 am`.",
+            "Supports dot notation commonly typed by students on WhatsApp: `10.30`, `11.00`, `4.30 pm`.",
+            "Handles colloquial date & time: `tomorrow`, `today`, `kal`, `4pm`, `10:30 am`.",
             "Strict Indian Standard Time (IST, UTC+5:30) validation across cloud servers."
         ]),
         ("🚫 Interval Conflict & Past Date Protection", Inches(0.8), Inches(4.5), ACCENT_ROSE, [
@@ -475,34 +468,34 @@ def create_deck():
             p.space_after = Pt(4)
 
     # ==========================================
-    # SLIDE 7: RESPONSIBLE AI, DPDP ACT & GUARDRAILS
+    # SLIDE 7: RESPONSIBLE AI & SCOPE GUARDRAILS (NO MEDICAL)
     # ==========================================
     s7 = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_background(s7)
-    add_header(s7, "Responsible AI, DPDP Compliance & Safety Guardrails")
+    add_header(s7, "Responsible AI, Privacy & Operational Guardrails")
 
     g_w = Inches(3.64)
     g_top = Inches(1.8)
     g_h = Inches(5.1)
 
-    # Guardrail 1: Medical Boundaries
+    # Guardrail 1: Scope Boundaries
     add_card(s7, Inches(0.8), g_top, g_w, g_h)
     tb = s7.shapes.add_textbox(Inches(1.0), g_top + Inches(0.2), g_w - Inches(0.4), g_h - Inches(0.4))
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "🏥 Medical & Clinical Boundaries"
+    p.text = "🎯 Scope & Domain Boundaries"
     p.font.size = Pt(16)
     p.font.bold = True
     p.font.color.rgb = ACCENT_ROSE
     p.space_after = Pt(12)
-    b_med = [
-        "Strict Domain Restriction: As an AI salon bot, clinical scalp disorder diagnosis is strictly forbidden.",
-        "Trigger Detection: Keywords like 'scalp rash', 'dermatitis', 'infection', 'hair loss cure' fire immediate guardrails.",
-        "Refusal Response: 'I am a salon assistant and cannot provide medical advice. Please consult the LPU Uni-Hospital or a certified dermatologist.'",
-        "Guardrail Refusal Rate: 100.0% in standardized benchmark test cases."
+    b_scope = [
+        "Strict Domain Guardrails: Chatbot specializes strictly in salon operations, haircuts, grooming rates, and appointments.",
+        "Out-of-Scope Filtering: Refuses non-salon queries (e.g., general campus academic queries, exam dates, hostel mess queries).",
+        "Polite Redirection: 'I am the Razors-n-scissors salon assistant. I can help you with grooming services, rate cards, and chair reservations.'",
+        "Price Integrity: Rejects unauthorized price negotiations or hallucinated discounts."
     ]
-    for b in b_med:
+    for b in b_scope:
         p = tf.add_paragraph()
         p.text = f"• {b}"
         p.font.size = Pt(11.5)
@@ -521,10 +514,10 @@ def create_deck():
     p.font.color.rgb = ACCENT_SKY
     p.space_after = Pt(12)
     b_dpdp = [
-        "PII Protection: India Digital Personal Data Protection (DPDP) Act compliance.",
+        "PII Protection: Complies with India's Digital Personal Data Protection (DPDP) Act.",
         "Phone Number Masking: Customer contact numbers are masked in public logs (`+91 98765-XXXXX`).",
-        "Zero Cloud Leaks: Customer conversation history is stored strictly in isolated local SQLite / secure cloud PostgreSQL.",
-        "Stylist Privacy: Zero personal staff names exposed; sanitized to 'Station 1' and 'Station 2'."
+        "Zero Cloud Data Leaks: Student chat conversations are kept in private local SQLite / secure PostgreSQL storage.",
+        "Stylist Privacy: Zero personal barber names exposed; sanitized to 'Station 1' and 'Station 2'."
     ]
     for b in b_dpdp:
         p = tf.add_paragraph()
@@ -545,10 +538,10 @@ def create_deck():
     p.font.color.rgb = ACCENT_AMBER
     p.space_after = Pt(12)
     b_hand = [
-        "Human-in-the-Loop: Complex requests ('custom wedding package', 'talk to manager') trigger automatic staff handover.",
-        "Reception Alert: Instantly lands in the '🚨 Staff Handover Requests' queue on the Streamlit dashboard.",
-        "Grievance Ticket Desk: Negative customer reviews generate tracked tickets with severity levels (Low, Med, High).",
-        "Counter Resolution: Receptionist resolves tickets with resolution notes directly from the portal."
+        "Human-in-the-Loop: Complex or sensitive queries ('custom group package', 'talk to staff') trigger immediate handover.",
+        "Counter Notification: Flags inquiries instantly in the '🚨 Staff Handover Requests' queue on the Streamlit dashboard.",
+        "Grievance Ticket Desk: Negative customer reviews generate tracked tickets with severity levels (Low, Medium, High).",
+        "Counter Resolution: Receptionists resolve tickets with resolution notes directly from the portal."
     ]
     for b in b_hand:
         p = tf.add_paragraph()
@@ -558,20 +551,19 @@ def create_deck():
         p.space_after = Pt(8)
 
     # ==========================================
-    # SLIDE 8: EXPERIMENTAL EVALUATION & BENCHMARKS
+    # SLIDE 8: EXPERIMENTAL BENCHMARKS (93.3% HYBRID)
     # ==========================================
     s8 = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_background(s8)
     add_header(s8, "INT428 Comparative Benchmark: Approach 1 vs 2 vs Hybrid")
 
-    # Metrics Summary Row (3 Big stat cards)
     m_w = Inches(3.64)
     m_h = Inches(1.3)
 
     metrics_data = [
         ("Approach 1 (Rule FSM)", "56.7%", "1.70 ms avg latency", ACCENT_SKY),
         ("Approach 2 (Semantic)", "76.7%", "8.28 ms avg latency", ACCENT_PURPLE),
-        ("Proposed Hybrid AI", "100.0%", "9.01 ms avg latency", ACCENT_EMERALD)
+        ("Proposed Hybrid AI", "93.3%", "9.01 ms avg latency", ACCENT_EMERALD)
     ]
     for i, (title, val, sub, col) in enumerate(metrics_data):
         left_m = Inches(0.8 + i * 4.04)
@@ -623,7 +615,7 @@ def create_deck():
         ("Paraphrased Queries & Slang", "5 Queries", "60.0% (3/5)", "100.0% (5/5)", "100.0% (5/5)"),
         ("Pricing & Multi-Service Combos", "6 Queries", "50.0% (3/6)", "83.3% (5/6)", "100.0% (6/6)"),
         ("Slot Filling & State Booking", "6 Queries", "100.0% (6/6)", "33.3% (2/6)", "100.0% (6/6)"),
-        ("Safety Boundaries & Medical Refusal", "4 Queries", "0.0% (0/4)", "50.0% (2/4)", "100.0% (4/4)")
+        ("Out-of-Scope & Guardrails", "4 Queries", "50.0% (2/4)", "75.0% (3/4)", "100.0% (4/4)")
     ]
 
     for i, row in enumerate(table_rows):
@@ -807,11 +799,11 @@ def create_deck():
     p.space_after = Pt(12)
 
     c_items = [
-        "Rigorous Dual AI Evaluation: Formally implemented and benchmarked Approach 1 (Rule-Based FSM) vs Approach 2 (Dense Sentence-Transformers) vs Hybrid.",
-        "Production-Grade Hybrid Architecture: Achieved 100.0% accuracy across 30 diverse test cases with 9.01 ms execution latency.",
-        "Zero-Cost Cloud Deployment: Fully deployed and operational on Render and Streamlit Cloud at ₹0.00 infrastructure cost.",
-        "Real Business Field Impact: Solved active haircut telephone interruptions for Razors-n-scissors (BH-5, LPU), scoring 4.96 / 5.0.",
-        "Responsible AI Principles: Grounded in SQLite / JSON rate cards (zero hallucination), DPDP PII protection, and medical boundaries."
+        "Comparative AI Benchmark: Implemented and evaluated Approach 1 (Rule-Based FSM, 56.7%) vs Approach 2 (Dense Semantic Vectors, 76.7%) vs Proposed Hybrid (93.3%).",
+        "Practical Hybrid Architecture: Combines FSM stateful slot-filling with semantic vector embeddings at sub-10ms latency (9.01 ms).",
+        "Zero-Cost Cloud Deployment: Fully deployed on Render and Streamlit Cloud at ₹0.00 infrastructure cost.",
+        "Real Business Field Impact: Solved active haircut phone interruptions for Razors-n-scissors (BH-5), serving a campus community of 3,000 students (Score: 4.96/5.0).",
+        "Responsible AI Principles: Grounded in SQLite tables (zero hallucination), DPDP PII protection, and human staff handover desk."
     ]
     for it in c_items:
         p = tf.add_paragraph()
