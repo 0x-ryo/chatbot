@@ -222,20 +222,20 @@ def create_deck():
     # ==========================================
     s3 = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_background(s3)
-    add_header(s3, "Two AI Approaches Explained in Simple Words", "PHASE 02 // INT428 CORE MANDATE", PURPLE_NEON)
+    add_header(s3, "Two AI Approaches: Formal Models & Intuition", "PHASE 02 // INT428 CORE MANDATE", PURPLE_NEON)
 
     card_w2 = Inches(5.6)
     c_top2 = Inches(1.8)
     c_h2 = Inches(5.1)
 
-    # Approach 1: The Step-by-Step Machine
+    # Approach 1: Rule-Based FSM
     add_card(s3, Inches(0.8), c_top2, card_w2, c_h2, border_color=CYAN_NEON)
     tb = s3.shapes.add_textbox(Inches(1.05), c_top2 + Inches(0.2), card_w2 - Inches(0.5), c_h2 - Inches(0.4))
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "Approach 1: The Step-by-Step Rule Machine"
-    p.font.size = Pt(17)
+    p.text = "Approach 1: Rule-Based FSM (Slot-Filling & Regex)"
+    p.font.size = Pt(16.5)
     p.font.bold = True
     p.font.color.rgb = CYAN_NEON
     p.space_after = Pt(10)
@@ -258,14 +258,14 @@ def create_deck():
         p_sub.font.color.rgb = TEXT_SILVER
         p_sub.space_after = Pt(6)
 
-    # Approach 2: The Meaning Matcher
+    # Approach 2: Dense Semantic Retrieval
     add_card(s3, Inches(6.9), c_top2, card_w2, c_h2, border_color=PINK_NEON)
     tb = s3.shapes.add_textbox(Inches(7.15), c_top2 + Inches(0.2), card_w2 - Inches(0.5), c_h2 - Inches(0.4))
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "Approach 2: The Smart Meaning Matcher"
-    p.font.size = Pt(17)
+    p.text = "Approach 2: Dense Semantic Retrieval (Sentence-Transformers)"
+    p.font.size = Pt(16.5)
     p.font.bold = True
     p.font.color.rgb = PINK_NEON
     p.space_after = Pt(10)
@@ -293,7 +293,7 @@ def create_deck():
     # ==========================================
     s4 = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_background(s4)
-    add_header(s4, "The Solution: Teaming Them Up (Hybrid AI Engine)", "PHASE 03 // PROPOSED SYSTEM", MINT_NEON)
+    add_header(s4, "Proposed Solution: Intent-Routed Hybrid Architecture", "PHASE 03 // PROPOSED SYSTEM", MINT_NEON)
 
     # Top Flow banner
     add_card(s4, Inches(0.8), Inches(1.8), Inches(11.733), Inches(1.5), bg_color=PANEL_BG, border_color=MINT_NEON)
@@ -301,14 +301,14 @@ def create_deck():
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "⚡ How the Hybrid Team Solves Every Query"
+    p.text = "⚡ Production Hybrid Architecture (Intent-Routed Dual Engine)"
     p.font.size = Pt(16)
     p.font.bold = True
     p.font.color.rgb = MINT_NEON
     p.space_after = Pt(6)
 
     p_flow = tf.add_paragraph()
-    p_flow.text = "Student Message ➔ Meaning Matcher (Answers Questions) ➔ If Booking: Hand off to Step-by-Step Machine (Locks Reservation) ➔ If Stuck: Escalate to Real Human Desk"
+    p_flow.text = "Student Message ➔ Semantic Retrieval (Answers FAQs) ➔ If Booking: Hand off to Rule-Based FSM (Locks Reservation) ➔ If Stuck: Escalate to Real Human Desk"
     p_flow.font.size = Pt(13)
     p_flow.font.bold = True
     p_flow.font.color.rgb = TEXT_WHITE
@@ -370,8 +370,8 @@ def create_deck():
     m_h = Inches(1.3)
 
     metrics_data = [
-        ("Approach 1 (Step Machine)", "56.7%", "1.70 ms latency", CYAN_NEON),
-        ("Approach 2 (Meaning Matcher)", "76.7%", "8.28 ms latency", PINK_NEON),
+        ("Approach 1 (Rule-Based FSM)", "56.7%", "1.70 ms latency", CYAN_NEON),
+        ("Approach 2 (Dense Semantic)", "76.7%", "8.28 ms latency", PINK_NEON),
         ("Proposed Hybrid AI", "93.3%", "9.01 ms latency", MINT_NEON)
     ]
     for i, (title, val, sub, col) in enumerate(metrics_data):
@@ -382,7 +382,7 @@ def create_deck():
         tf.word_wrap = True
         p0 = tf.paragraphs[0]
         p0.text = title
-        p0.font.size = Pt(12)
+        p0.font.size = Pt(11)
         p0.font.bold = True
         p0.font.color.rgb = TEXT_SILVER
 
@@ -407,7 +407,7 @@ def create_deck():
     table.columns[3].width = Inches(2.2)
     table.columns[4].width = Inches(2.2)
 
-    headers = ["Test Query Category", "Test Count", "Approach 1 (Rule)", "Approach 2 (Semantic)", "Proposed Hybrid"]
+    headers = ["Test Query Category", "Test Count", "Approach 1 (Rule-FSM)", "Approach 2 (Semantic)", "Proposed Hybrid"]
     for j, h in enumerate(headers):
         cell = table.cell(0, j)
         cell.text = h
